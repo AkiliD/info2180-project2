@@ -1,0 +1,37 @@
+<!-- views/users.html : fragment loaded into #app-view (Admin only) -->
+<section class="page page--users">
+  <header class="page__header">
+    <h1 class="page__title">Users</h1>
+    <a href="#new_user" id="add-user-btn" class="btn btn--primary" data-view="new_user">+ Add User</a>
+  </header>
+
+  <!-- Feedback banner for load errors / access denied -->
+  <div id="users-alert" class="alert" role="alert" aria-live="polite" hidden></div>
+
+  <div class="card">
+    <table class="table" id="users-table">
+      <thead>
+        <tr>
+          <th scope="col">Name</th>
+          <th scope="col">Email</th>
+          <th scope="col">Role</th>
+          <th scope="col">Created</th>
+        </tr>
+      </thead>
+      <!-- Rows are rendered by JS from api/get_users.php.
+           Row template (all values must be escaped before insertion):
+           <tr>
+             <td class="table__name">{firstname} {lastname}</td>
+             <td>{email}</td>
+             <td>{role}</td>
+             <td>{created_at}</td>
+           </tr>
+      -->
+      <tbody id="users-table-body">
+        <tr class="table__placeholder">
+          <td colspan="4">Loading users...</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
