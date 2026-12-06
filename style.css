@@ -1,0 +1,60 @@
+body {
+    font-size: 16px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: black;
+}
+
+header {
+    background-color: #1f2937;
+    color: white;
+}
+
+header h1 {
+    font-size: 16px;
+}
+
+#header-content {
+    display: flex;
+    gap: 10px;
+    padding: 15px 25px;
+    align-items: center;
+
+}
+
+.icon {
+    width: 15px;
+    height: 20px;
+}
+
+main {
+    display: grid;
+    grid-template-columns: 1fr 7fr;
+    gap: 1em;
+}
+
+aside {
+    font-weight: bold;
+}
+
+ul {
+    margin-bottom: 0;
+    margin-left: 1em;
+    padding: 0;
+}
+
+li {
+    list-style: none;
+    padding-bottom: 0.75em;
+}
+
+ul a {
+    text-decoration: none;
+}
+
+.nav-links {
+    border-right: 1px lightgray solid;
+}
+
+.logout {
+    border-top: 1px lightgray solid;
+}
