@@ -1,0 +1,58 @@
+<!-- views/new_user.html : fragment loaded into #app-view (Admin only) -->
+<section class="page page--new-user">
+  <header class="page__header">
+    <h1 class="page__title">New User</h1>
+  </header>
+
+  <!-- Feedback banner: app.js / form handler fills this with success or error messages -->
+  <div id="new-user-alert" class="alert" role="alert" aria-live="polite" hidden></div>
+
+  <form id="new-user-form" class="card form" novalidate>
+    <div class="form__grid">
+      <div class="form__group">
+        <label for="firstname" class="form__label">First Name</label>
+        <input type="text" id="firstname" name="firstname" class="form__input"
+               placeholder="Jane" maxlength="50" required>
+        <span class="form__error" data-error-for="firstname"></span>
+      </div>
+
+      <div class="form__group">
+        <label for="lastname" class="form__label">Last Name</label>
+        <input type="text" id="lastname" name="lastname" class="form__input"
+               placeholder="Doe" maxlength="50" required>
+        <span class="form__error" data-error-for="lastname"></span>
+      </div>
+
+      <div class="form__group">
+        <label for="email" class="form__label">Email</label>
+        <input type="email" id="email" name="email" class="form__input"
+               placeholder="something@example.com" maxlength="100" required>
+        <span class="form__error" data-error-for="email"></span>
+      </div>
+
+      <div class="form__group">
+        <label for="password" class="form__label">Password</label>
+        <input type="password" id="password" name="password" class="form__input"
+               autocomplete="new-password" minlength="8"
+               pattern="^(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}$"
+               title="At least 8 characters with one number, one lowercase letter and one capital letter"
+               required>
+        <span class="form__hint">Min. 8 characters, with a number, a letter and a capital letter.</span>
+        <span class="form__error" data-error-for="password"></span>
+      </div>
+
+      <div class="form__group">
+        <label for="role" class="form__label">Role</label>
+        <select id="role" name="role" class="form__select" required>
+          <option value="Member" selected>Member</option>
+          <option value="Admin">Admin</option>
+        </select>
+        <span class="form__error" data-error-for="role"></span>
+      </div>
+    </div>
+
+    <footer class="form__footer">
+      <button type="submit" id="save-user-btn" class="btn btn--primary">Save</button>
+    </footer>
+  </form>
+</section>
