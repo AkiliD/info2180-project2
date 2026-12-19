@@ -2,6 +2,7 @@
 
 require_once __DIR__ . "/auth.php";
 require_once __DIR__ . "/response_helper.php";
+require_once __DIR__ . "/contact_helper.php";
 
 // Validate that the contact ID is a positive integer.
 $contact_id = filter_var($_GET['id'] ?? null, FILTER_VALIDATE_INT, [

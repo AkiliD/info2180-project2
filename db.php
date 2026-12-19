@@ -64,11 +64,4 @@ function execute(PDO $conn,string $sql, array $param=[]): int
     return prepareAndExecute($conn, $sql, $param)->rowCount();
 }
 
-/* Function used to check if a client exists by using their user_id to query the database. 
-    Returns a bool value.
-*/ 
-function contactExists(PDO $conn, int $id): bool
-{
-    $sql = "SELECT id FROM contacts WHERE id = :contact_id";
-    return is_array(selectOne($conn, $sql, ["contact_id" => $id]));
-}
+

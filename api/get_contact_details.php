@@ -9,7 +9,7 @@ require_once __DIR__ . "/contact_helper.php";
 $contact_id = filter_var($_GET['id'] ?? null, FILTER_VALIDATE_INT, [
     'options' => ['min_range' => 1]
 ]);
-$contact_id = 1;
+
 // If 'id' value is null or invalid
 if ( $contact_id === false){ 
     errorResponse(400, "A valid contact ID is required.");

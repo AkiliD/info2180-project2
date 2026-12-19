@@ -1,5 +1,14 @@
 <?php
 
+/* Function used to check if a client exists by using their user_id to query the database. 
+    Returns a bool value.
+*/ 
+function contactExists(PDO $conn, int $id): bool
+{
+    $sql = "SELECT id FROM contacts WHERE id = :contact_id";
+    return is_array(selectOne($conn, $sql, ["contact_id" => $id]));
+}
+
 function getContact(PDO $conn, int $contact_id): array|bool
 {
     $sql = 
@@ -44,3 +53,43 @@ function getAllContacts(PDO $conn) : array
 
     return selectAll($conn, $sql);
 }
+
+function postNote(PDO $conn, int $contact_id, string $comment, int $user_id) :int
+{
+    $sql = 
+    "INSERT INTO notes
+        (contact_id, comment, created_by)
+        VALUES (:contact_id, :comment, :user_id)
+    ";
+    return execute($conn, $sql, ["contact_id" => $contact_id, "comment" => $comment, "user_id" => $user_id]);
+}
+
+function updateContactTimestamp(PDO $conn, int $contact_id) : int
+{
+    $sql = 
+    "UPDATE contacts
+    SET updated_at = NOW()      /* NOW() is SQL function used to return current datetime. */
+    WHERE id = :contact_id;
+    ";
+    return execute($conn, $sql, ['contact_id' => $contact_id]);
+}
+
+function assignContact(PDO $conn, int $contact_id, int $user_id) : int
+{
+    $sql = "UPDATE contacts
+    SET updated_at = NOW(), assigned_to = :new_user_id
+    WHERE id = :contact_id AND assigned_to <> :current_user_id;
+    ";
+    return execute($conn, $sql, ['contact_id' => $contact_id, 'new_user_id' => $user_id, 'current_user_id' => $user_id]);
+}
+
+/* function checkAssigned(PDO $conn, int $contact_id) : array|bool
+{
+    $sql = 
+    "SELECT id
+    FROM contacts
+    WHERE id = :contact_id
+    ";
+
+    return selectOne($conn, $sql, ["contact_id" => $contact_id]);
+} */
