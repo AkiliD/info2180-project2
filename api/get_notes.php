@@ -7,6 +7,7 @@ require_once __DIR__ . "/response_helper.php";
 $contact_id = filter_var($_GET['id'] ?? null, FILTER_VALIDATE_INT, [
     'options' => ['min_range' => 1]
 ]);
+
 // If 'id' value is null or invalid
 if ( $contact_id === false){ 
     errorResponse(400, "A valid contact ID is required.");
@@ -36,7 +37,7 @@ ORDER BY n.id DESC"; //
 */
 try {
     // Check if client exists
-    if (contactExists($conn, $contact_id)){
+    if (!contactExists($conn, $contact_id)){
     errorResponse(404, "Contact not found"); // No contact found, error response. 
     }
 
