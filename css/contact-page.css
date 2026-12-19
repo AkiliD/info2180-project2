@@ -1,0 +1,186 @@
+
+#contact-details,
+#contact-details *,
+#contact-details *::before,
+#contact-details *::after {
+    box-sizing: border-box;
+}
+
+#contact-details button {
+    font-family: inherit;
+    font-weight: 600;    
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+#contact-details button:hover {
+    filter: brightness(80%);
+}
+
+#contact-details .top-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+#contact-details .record-info{
+    flex-grow: 1;
+}
+
+#contact-details .record-info h2 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+#contact-details .record-info .timestamp-data {
+    margin: 0;
+    font-size: 0.875rem;
+    color: #475569;
+}
+
+#contact-details .assign-buttons {
+    display: flex;
+    gap: 0.25rem;
+    align-items: center;
+}
+
+#contact-details .assign-buttons button {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    color: #000000;
+}
+
+#btn-assign-to-me {
+    background-color: #4ade80;
+}
+
+#btn-switch-type {
+    background-color: #fbbf24;
+}
+
+#contact-details .assign-buttons button::before {
+    font-size: 1.125rem;
+}
+
+#btn-assign-to-me::before {
+    content: "\270B\FE0E";
+}
+
+#btn-switch-type::before {
+    content: "⇄";
+}
+
+
+#contact-details .contact-card {
+    background-color: white;
+    border: 1px solid #d1d5db;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+#contact-info {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 1rem;
+    row-gap: 2rem;
+
+    padding: 1.5rem;
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+}
+
+#contact-info dt {
+    color: #64748b;
+    font-weight: 600;
+    font-size: 1rem;
+    margin-bottom: 0.25rem;
+}
+
+#contact-info dd {
+    color: #111827;
+    font-size: 1rem;
+    margin: 0;
+}
+
+#notes-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    padding: 1.25rem;
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+#note-entries {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+    padding: 2rem 1rem;
+}
+
+#contact-details .note-entry .author {
+    font-size: 1rem;
+    color: #111827;
+    font-weight: 600;
+    margin: 0;
+}
+
+#contact-details .note-entry p {
+    font-size: 0.875rem;
+    color: #334155;
+    margin: 0.25rem 0;
+    line-height: 1.5;    
+}
+
+#contact-details .note-entry time {
+    font-size: 0.875rem;
+    color: #64748b;
+}
+
+#note-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+
+    background-color: #f3f4f6;
+    padding: 1rem;    
+}
+
+#note-form label {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #374151;
+}
+
+#comment {
+    font-family: inherit;
+    font-size: 0.875rem;
+
+    width: 100%;
+    min-height: 7rem;
+    resize: vertical;
+
+    padding: 0.75rem;
+    border: 1px solid #d1d5db;
+    border-radius: 5px;   
+}
+
+#note-form button {
+
+    background-color: #4f46e5;
+    color: white;
+    padding: 0.625rem 1rem; 
+    
+    align-self: flex-end;  
+}
+
+
+
