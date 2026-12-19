@@ -26,6 +26,11 @@ if(!is_string($comment) || trim($comment) === ""){      // 400 Error if comment 
 }
 
 $comment = trim($comment);
+
+if (strlen($comment) > 65535){ // Databse uses TEXT datatable for notes whith has a max of 65535 bytes
+    errorResponse(400, "Comment exceeds the maximum permitted length");
+}
+
 $user_id = $_SESSION['user_id'] ?? null;          // Retrieved user_id from $_SESSION (stored from login.php)
 
 require_once __DIR__ . "/../db.php"; // Create link to DB as all inputs are valid

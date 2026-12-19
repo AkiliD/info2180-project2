@@ -48,7 +48,7 @@ try {
     if (count($notes) > 0) {
         sendResponse(200, ['notes' => $notes]); // Successful - at least one note returned
     } else {
-        sendResponse(204, ['notes' => $notes]); // Successful query, but no notes found
+        sendResponse(200, ['notes' => $notes]); // Successful query, but no notes found
     }   
 } 
 catch (PDOException $e) {

@@ -83,13 +83,17 @@ function assignContact(PDO $conn, int $contact_id, int $user_id) : int
     return execute($conn, $sql, ['contact_id' => $contact_id, 'new_user_id' => $user_id, 'current_user_id' => $user_id]);
 }
 
-/* function checkAssigned(PDO $conn, int $contact_id) : array|bool
+function switchContactType(PDO $conn, int $contact_id): int
 {
     $sql = 
-    "SELECT id
-    FROM contacts
+    "UPDATE contacts
+    SET updated_at = NOW(), 
+        type = 
+            CASE
+                WHEN type = 'Support' THEN 'Sales Lead'
+                ELSE 'Support'
+            END
     WHERE id = :contact_id
     ";
-
-    return selectOne($conn, $sql, ["contact_id" => $contact_id]);
-} */
+    return execute($conn, $sql, ['contact_id' => $contact_id]);
+}
