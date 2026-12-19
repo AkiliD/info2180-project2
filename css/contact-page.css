@@ -1,116 +1,51 @@
 
-*,
-*::before,
-*::after {
+#contact-details,
+#contact-details *,
+#contact-details *::before,
+#contact-details *::after {
     box-sizing: border-box;
 }
 
-body {
-    font-size: 16px;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    color: black;
-    margin: 0;
-}
-
-header {
-    background-color: #1f2937;
-    color: white;
-}
-
-header h1 {
-    font-size: 16px;
-}
-
-#header-content {
-    display: flex;
-    gap: 10px;
-    padding: 15px 25px;
-    align-items: center;
-
-}
-
-#app-area {
-    border-left: 1px lightgray solid;
-}
-
-.icon {
-    width: 15px;
-    height: 20px;
-}
-
-main {
-    display: grid;
-    grid-template-columns: 1fr 7fr;
-}
-
-aside {
-    font-weight: bold;
-}
-
-ul {
-    margin-bottom: 0;
-    margin-left: 1em;
-    padding: 0;
-}
-
-li {
-    list-style: none;
-    padding-bottom: 0.75em;
-}
-
-ul a {
-    text-decoration: none;
-}
-
-button {
+#contact-details button {
     font-family: inherit;
     font-weight: 600;    
     border: none;
     border-radius: 5px;
     cursor: pointer;
 }
-button:hover {
+#contact-details button:hover {
     filter: brightness(80%);
 }
 
-/*
-.nav-links {
-    border-right: 1px lightgray solid;
-}*/
-
-.logout {
-    border-top: 1px lightgray solid;
-}
-
-.top-row {
+#contact-details .top-row {
     display: flex;
     align-items: center;
     gap: 0.5rem;
     margin-bottom: 1.5rem;
 }
 
-.record-info{
+#contact-details .record-info{
     flex-grow: 1;
 }
 
-.record-info h2 {
+#contact-details .record-info h2 {
     margin: 0;
     font-size: 1.5rem;
 }
 
-.record-info .timestamp-data {
+#contact-details .record-info .timestamp-data {
     margin: 0;
     font-size: 0.875rem;
     color: #475569;
 }
 
-.assign-buttons {
+#contact-details .assign-buttons {
     display: flex;
     gap: 0.25rem;
     align-items: center;
 }
 
-.assign-buttons button {
+#contact-details .assign-buttons button {
     display: flex;
     align-items: center;
     gap: 0.5rem;
@@ -128,7 +63,7 @@ button:hover {
     background-color: #fbbf24;
 }
 
-.assign-buttons button::before {
+#contact-details .assign-buttons button::before {
     font-size: 1.125rem;
 }
 
@@ -140,12 +75,8 @@ button:hover {
     content: "⇄";
 }
 
-#app-area {
-    min-height: 90vh;
-    padding: 2rem;
-}
 
-.card {
+#contact-details .contact-card {
     background-color: white;
     border: 1px solid #d1d5db;
     border-radius: 5px;
@@ -195,21 +126,21 @@ button:hover {
     padding: 2rem 1rem;
 }
 
-.note-entry .author {
+#contact-details .note-entry .author {
     font-size: 1rem;
     color: #111827;
     font-weight: 600;
     margin: 0;
 }
 
-.note-entry p {
+#contact-details .note-entry p {
     font-size: 0.875rem;
     color: #334155;
     margin: 0.25rem 0;
     line-height: 1.5;    
 }
 
-.note-entry time {
+#contact-details .note-entry time {
     font-size: 0.875rem;
     color: #64748b;
 }
