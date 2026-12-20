@@ -4,7 +4,7 @@
 $host = "localhost";
 $dbname = "dolphin_crm";
 $username = "root";
-$password = "root"; 
+$password = ""; 
 
 try {
     $conn = new PDO(
