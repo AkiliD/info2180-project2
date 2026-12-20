@@ -14,6 +14,7 @@ document.addEventListener("DOMContentLoaded", function(){
         const url = new URL(link);
         const contactId = url.searchParams.get('id');      
         
+        // Dynamically load the contact-details view and fill in contact's information. 
         loadContactDetails(appView, contactId);
     });
 
@@ -28,7 +29,7 @@ document.addEventListener("DOMContentLoaded", function(){
 });
 
 /*
-    Function used to retrieve contact-details view, and query the database.
+    Function used to retrieve contact-details view, query the database for contact's information, and dynamically populate page.
 */
 async function loadContactDetails(appView, contactId){
 
@@ -46,11 +47,12 @@ async function loadContactDetails(appView, contactId){
         appView.innerHTML = html;
 
         const view = appView.querySelector("#contact-details");
+        // Add the contact_id to parent element to facilitate easy retrival when needed. 
         view.dataset.contactId = data.contact.id;
 
-        populateFields(view, data.contact);
-        populateNotes(view, data.notes);
-        updateSwitchButton(view, data.contact.type);
+        populateFields(view, data.contact); // Used to fill in contact informaton on contact-details page
+        populateNotes(view, data.notes);    // Used to fill in notes related to contact.
+        updateSwitchButton(view, data.contact.type); // Update the value on the Switch button based on the contact's type.
 
     } catch (error) {
         console.error(error) ;
@@ -58,10 +60,16 @@ async function loadContactDetails(appView, contactId){
     }    
 }
 
+/* 
+    Function used to fill in matching html elements with the related contact information.
+*/
 function populateFields(container, data) {
 
+    // All HTML elements to be update with data from server query were given a "data-field" attribute with value 
+    // matching the JSON key to permit looping to assign. 
     const fields = container.querySelectorAll('[data-field]');
 
+    // Add values to each related field. 
     for (const field of fields) {
         const key = field.dataset.field;
         const format = field.dataset.format;
@@ -75,6 +83,9 @@ function populateFields(container, data) {
     }
 }
 
+/* 
+    Function used to fill populate notes section of contact details view.
+*/
 function populateNotes(container, notes) {
     const noteEntries = container.querySelector("#note-entries");
 
@@ -101,17 +112,21 @@ function populateNotes(container, notes) {
 
         populateFields(article, note);
 
-        // Set the machine-readable datetime attribute.
+        // Set datetime attribute.
         if (note.created_at) {
             article.querySelector("time").dateTime =
-                note.created_at.replace(" ", "T");
+                note.created_at.replace(" ", "T"); // Standardize datetime format. 
         }
-
+        // add constructed "note" to the respective setion. 
         noteEntries.appendChild(article);
     }    
     
 }
 
+/*
+    Helper function used to get a contact's data from the server.
+    To be utilized each time data needs to be refreshed.
+*/
 async function getContactDetails(contactId) {
 
     const response = await fetch(
@@ -127,12 +142,18 @@ async function getContactDetails(contactId) {
     return data;
 }
 
+/* 
+    SQL returns the datetime data in a "MM/dd/yyyy hh:mm:ss" format, but assignment requires
+    "MMMM d yyyy" format and for notes "MMMM d yyyy hh:mm zz". Function to be used to 
+    standardize date and datetime formats. 
+*/
 function formatDate(value, includeTime = false) {
 
-    if (!value) return "";
+    if (!value) return "";  // Terminates if input is blank
 
     const date = new Date(value);
 
+    // date formatting requirements
     const options =
     {
         year: "numeric",
@@ -140,6 +161,7 @@ function formatDate(value, includeTime = false) {
         day: "numeric"
     }
 
+    // If time is required in still, additional formatting specification is included
     if (includeTime) {
         options.hour = "numeric";
         options.minute = "2-digit";
@@ -149,19 +171,22 @@ function formatDate(value, includeTime = false) {
     return date.toLocaleDateString('en-US', options);
 }
 
+/*
+    Function is used to handle the submission of notes. Should only run for the form on the contact-details page.
+*/
 async function handleNoteSubmit(event){
     const form = event.target;
 
-    if (form.id !== "note-form") return;
+    if (form.id !== "note-form") return;    // ensures form is the one on contact-details page. 
 
-    event.preventDefault();
+    event.preventDefault();                 // No full refresh on submission. 
 
     const view = form.closest("#contact-details");
-    const contactId = view.dataset.contactId;
+    const contactId = view.dataset.contactId;   // Extract contact_id saved in view on initial load. 
     const comment = form.querySelector("#comment");
     const button = form.querySelector("#btn-add-note");
 
-    // Prevent duplicate submissions.
+    // Button is temp disabled when submitting Prevent duplicate submissions.
     if (button.disabled) return;
 
     // Validate comment exists.
@@ -170,14 +195,11 @@ async function handleNoteSubmit(event){
         return;
     }
 
-
     const formData = new FormData(form);
     formData.set("contact_id", contactId);
     // Temporarily disable button and textbox while data is being sent to server.
     button.disabled = true;
     comment.readOnly = true;
-
-    let saved = false;
 
     try {
         const response = await fetch(form.action, {
@@ -194,11 +216,10 @@ async function handleNoteSubmit(event){
             );
         }
 
-        saved = true;
+        // Clear form once comment is saved. 
         form.reset();
 
-
-        // Repopulate notes
+        // Repopulate notes all notes after newest addition.
         const data = await getContactDetails(contactId);
         populateNotes(view, data.notes);
         const modifiedBy = view.querySelector("#modified-by");
@@ -212,7 +233,7 @@ async function handleNoteSubmit(event){
             alert(error.message);
         }
     } finally {
-        // Re-enable access to button and comment box. 
+        // Re-enable access to submit button and comment box. 
         button.disabled = false;
         comment.readOnly = false;
     }
@@ -227,7 +248,7 @@ async function handleAssignToMe(event) {
     // Ignore unrelated clicks and duplicate submissions.
     if (!button || button.disabled) return;
 
-    // Retrieve the contact details section and stored contact ID.
+    // Retrieve the contact details section and stored contact_id.
     const view = button.closest("#contact-details");
     const contactId = view.dataset.contactId;
 
@@ -235,14 +256,10 @@ async function handleAssignToMe(event) {
     const formData = new FormData();
     formData.set("contact_id", contactId);
 
-    // Temporarily prevent additional assignment requests.
+    // Temporarily prevent additional assignment requests to prevent duplication submissions
     button.disabled = true;
 
-    // Track whether the server confirmed the assignment.
-    let confirmed = false;
-
     try {
-
         // Send the assignment request to the PHP endpoint.
         const response = await fetch("./api/assign_contact.php", {
             method: "POST",
@@ -257,8 +274,6 @@ async function handleAssignToMe(event) {
             throw new Error(result.message || "Unable to assign contact.");
         }
 
-        confirmed = true;
-
         // Retrieve the latest contact information from the database.
         const data = await getContactDetails(contactId);
 
@@ -269,21 +284,13 @@ async function handleAssignToMe(event) {
         // Update the last modified timestamp.
         populateFields(view.querySelector("#modified-by"), data.contact);
 
-        // Contact was already assigned to the user. 
+        // If value return is 0, contact was already assigned to the user. 
         if (result.contacts_assigned === 0) {
             alert("This contact is already assigned to you.");
         }
-
     } catch (error) {
-
-        // Distinguish between assignment and refresh errors.
-        if (confirmed) {
-            alert("Assignment confirmed. Reopen the contact to refresh the details.");
-        } else {
-            alert(error.message);
-        }
+        alert(error.message);
     } finally {
-
         // Restore access to the button regardless of the outcome.
         button.disabled = false;
     }
@@ -295,7 +302,7 @@ function updateSwitchButton(view, type) {
     const button = view.querySelector("#btn-switch-type");
 
     // Determine the opposite contact type.
-    const nextType = type === "Support" ? "Sales Lead" : "Support";
+    const nextType = (type === "Support") ? "Sales Lead" : "Support";
 
     // Update the button's displayed text.
     button.textContent = "Switch to " + nextType;
@@ -322,7 +329,6 @@ async function handleSwitchType(event) {
     button.disabled = true;
 
     try {
-
         // Submit the request to switch the contact's type.
         const response = await fetch("./api/switch_contact_type.php", {
             method: "POST",
@@ -344,9 +350,6 @@ async function handleSwitchType(event) {
         // Retrieve the updated contact information.
         const data = await getContactDetails(contactId);
 
-        // Ensure the user hasn't navigated away.
-        if (!view.isConnected) return;
-
         // Update the button to reflect the new contact type.
         updateSwitchButton(view, data.contact.type);
 
@@ -358,10 +361,7 @@ async function handleSwitchType(event) {
 
     } catch (error) {
 
-        // The database may have already switched the contact type.
-        // Prevent another click from accidentally reversing the change.
-        if (view.isConnected) {
-            alert("Reopen the contact to check its type before switching again.");
-        }
+        alert(error.message);
+
     }
 }

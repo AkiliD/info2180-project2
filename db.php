@@ -4,7 +4,7 @@
 $host = "localhost";
 $dbname = "dolphin_crm";
 $username = "root";
-$password = ""; // To be updated to match configured password. Schema to be updated to create a default user to be used by all. 
+$password = "root"; 
 
 try {
     $conn = new PDO(

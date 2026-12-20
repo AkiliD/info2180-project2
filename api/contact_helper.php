@@ -9,6 +9,10 @@ function contactExists(PDO $conn, int $id): bool
     return is_array(selectOne($conn, $sql, ["contact_id" => $id]));
 }
 
+
+/*
+    Function to used to get a single contact's information. 
+*/
 function getContact(PDO $conn, int $contact_id): array|bool
 {
     $sql = 
@@ -24,6 +28,8 @@ function getContact(PDO $conn, int $contact_id): array|bool
     return selectOne($conn, $sql, ["contact_id" => $contact_id]);
 }
 
+/* Function use to retrive all notes associated with a contact.
+*/
 function getNotes(PDO $conn, int $contact_id): array
 {
     $sql = 
@@ -40,6 +46,8 @@ function getNotes(PDO $conn, int $contact_id): array
     return selectAll($conn, $sql, ["contact_id" => $contact_id]);
 }
 
+/* Function use to retrive all contacts in the database. Useful for dashboard.
+*/
 function getAllContacts(PDO $conn) : array
 {
     $sql = 
@@ -54,6 +62,8 @@ function getAllContacts(PDO $conn) : array
     return selectAll($conn, $sql);
 }
 
+/* Function used to post a comment submitted by a user.
+*/
 function postNote(PDO $conn, int $contact_id, string $comment, int $user_id) :int
 {
     $sql = 
@@ -64,6 +74,8 @@ function postNote(PDO $conn, int $contact_id, string $comment, int $user_id) :in
     return execute($conn, $sql, ["contact_id" => $contact_id, "comment" => $comment, "user_id" => $user_id]);
 }
 
+/* Function use to retrive all contacts in the database. Useful for dashboard.
+*/
 function updateContactTimestamp(PDO $conn, int $contact_id) : int
 {
     $sql = 
@@ -74,6 +86,8 @@ function updateContactTimestamp(PDO $conn, int $contact_id) : int
     return execute($conn, $sql, ['contact_id' => $contact_id]);
 }
 
+/* Function used to assign a user to a contact. 
+*/
 function assignContact(PDO $conn, int $contact_id, int $user_id) : int
 {
     $sql = "UPDATE contacts
@@ -83,6 +97,8 @@ function assignContact(PDO $conn, int $contact_id, int $user_id) : int
     return execute($conn, $sql, ['contact_id' => $contact_id, 'new_user_id' => $user_id, 'current_user_id' => $user_id]);
 }
 
+/* Function used to switch a contact type from 'Support' to 'Sales Lead' and vice-versa.
+*/
 function switchContactType(PDO $conn, int $contact_id): int
 {
     $sql = 

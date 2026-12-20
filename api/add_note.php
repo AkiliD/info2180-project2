@@ -18,7 +18,6 @@ if ($contact_id === false) {
     errorResponse(400, "A valid contact ID is required.");
 }
 
-
 $comment = $_POST['comment'] ?? null;
 
 if(!is_string($comment) || trim($comment) === ""){      // 400 Error if comment is blank or not a string. 
