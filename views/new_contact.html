@@ -1,0 +1,95 @@
+<!-- views/new_contact.html : fragment loaded into #app-view by js/contacts.js -->
+<h2 class="contact-page-title">New Contact</h2>
+
+<div class="contact-form-card">
+
+    <form id="new-contact-form" novalidate>
+
+        <div class="contact-form-grid">
+
+            <!-- Title -->
+            <div class="contact-field full-width">
+                <label for="title">Title</label>
+
+                <select id="title" name="title" class="title-select" required>
+                    <option value="Mr">Mr</option>
+                    <option value="Mrs">Mrs</option>
+                    <option value="Ms">Ms</option>
+                    <option value="Miss">Miss</option>
+                    <option value="Dr">Dr</option>
+                    <option value="Prof">Prof</option>
+                </select>
+                <span class="contact-error" data-error-for="title"></span>
+            </div>
+
+            <!-- First Name -->
+            <div class="contact-field">
+                <label for="firstname">First Name</label>
+                <input type="text" id="firstname" name="firstname" placeholder="Jane" maxlength="50" required>
+                <span class="contact-error" data-error-for="firstname"></span>
+            </div>
+
+            <!-- Last Name -->
+            <div class="contact-field">
+                <label for="lastname">Last Name</label>
+                <input type="text" id="lastname" name="lastname" placeholder="Doe" maxlength="50" required>
+                <span class="contact-error" data-error-for="lastname"></span>
+            </div>
+
+            <!-- Email -->
+            <div class="contact-field">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="something@example.com" maxlength="255" required>
+                <span class="contact-error" data-error-for="email"></span>
+            </div>
+
+            <!-- Telephone -->
+            <div class="contact-field">
+                <label for="telephone">Telephone</label>
+                <input type="tel" id="telephone" name="telephone" placeholder="876-999-9999" maxlength="20">
+                <span class="contact-error" data-error-for="telephone"></span>
+            </div>
+
+            <!-- Company -->
+            <div class="contact-field">
+                <label for="company">Company</label>
+                <input type="text" id="company" name="company" maxlength="100">
+                <span class="contact-error" data-error-for="company"></span>
+            </div>
+
+            <!-- Contact Type -->
+            <div class="contact-field">
+                <label for="type">Type</label>
+
+                <select id="type" name="type" required>
+                    <option value="Sales Lead">Sales Lead</option>
+                    <option value="Support">Support</option>
+                </select>
+                <span class="contact-error" data-error-for="type"></span>
+            </div>
+
+            <!-- Assigned To (options filled in by contacts.js from api/get_assignees.php) -->
+            <div class="contact-field">
+                <label for="assigned_to">Assigned To</label>
+
+                <select id="assigned_to" name="assigned_to" required>
+                    <option value="">Select a user</option>
+                </select>
+                <span class="contact-error" data-error-for="assigned_to"></span>
+            </div>
+
+        </div>
+
+        <!-- Feedback Message -->
+        <p id="contact-message" role="status" aria-live="polite"></p>
+
+        <!-- Save Button -->
+        <div class="contact-form-footer">
+            <button type="submit" id="save-contact-btn" class="contact-save-btn">
+                Save
+            </button>
+        </div>
+
+    </form>
+
+</div>
