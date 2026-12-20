@@ -150,7 +150,45 @@ $isAdmin = ($_SESSION['role'] ?? '') === 'Admin';
                         </tr>
                     </thead>
 
-                    <tbody></tbody>
+                    <tbody>
+                         <!-- TEMPORARY TEST DATA - Remove before final submission -->
+                        <tr>
+                            <td class="name">
+                                <a href="?id=1" class="view-contact">Mr. Michael Scott</a>
+                            </td>
+                            <td>michael.scott@paper.co</td>
+                            <td>The Paper Company</td>
+                            <td><span class="badge badge-support">Support</span></td>
+                            <td class="action">
+                                <a href="?id=1" class="view-contact">View</a>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td class="name">
+                                <a href="?id=2" class="view-contact">Mr. Jim Halpert</a>
+                            </td>
+                            <td>jim.halpert@example.com</td>
+                            <td>Dunder Mifflin</td>
+                            <td><span class="badge badge-sales">Sales Lead</span></td>
+                            <td class="action">
+                                <a href="?id=2" class="view-contact">View</a>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td class="name">
+                                <a href="?id=3" class="view-contact">Mr. Dwight Schrute</a>
+                            </td>
+                            <td>dwight.schrute@example.com</td>
+                            <td>Schrute Farms</td>
+                            <td><span class="badge badge-support">Support</span></td>
+                            <td class="action">
+                                <a href="?id=3" class="view-contact">View</a>
+                            </td>
+                        </tr>
+                        <!-- END TEMPORARY TEST DATA -->
+                    </tbody>
 
                 </table>
 
@@ -163,6 +201,7 @@ $isAdmin = ($_SESSION['role'] ?? '') === 'Admin';
     <!-- JavaScript Files -->
     <script src="./js/logout.js"></script>
     <script src="./js/dashboard.js"></script>
+    <script src="./js/contact-details.js"></script>
 
 </body>
 
