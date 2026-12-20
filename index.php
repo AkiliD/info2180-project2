@@ -32,6 +32,7 @@ $isAdmin = ($_SESSION['role'] ?? '') === 'Admin';
     <link rel="stylesheet" href="./css/user.css">
     <link rel="stylesheet" href="./css/new-user.css">
     <link rel="stylesheet" href="./css/contact.css">
+    <link rel="stylesheet" href="./css/contacts.css">
     <link rel="stylesheet" href="./css/contact-page.css">
 </head>
 
@@ -150,7 +151,11 @@ $isAdmin = ($_SESSION['role'] ?? '') === 'Admin';
                         </tr>
                     </thead>
 
-                    <tbody></tbody>
+                    <tbody>
+                         <!-- TEMPORARY TEST DATA - Remove before final submission -->
+
+                        <!-- END TEMPORARY TEST DATA -->
+                    </tbody>
 
                 </table>
 
@@ -163,6 +168,8 @@ $isAdmin = ($_SESSION['role'] ?? '') === 'Admin';
     <!-- JavaScript Files -->
     <script src="./js/logout.js"></script>
     <script src="./js/dashboard.js"></script>
+    <script src="./js/contacts.js"></script>
+    <script src="./js/contact-details.js"></script>
 
 </body>
 
