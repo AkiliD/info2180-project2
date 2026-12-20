@@ -76,7 +76,11 @@ function populateFields(container, data) {
         let value = data[key]?? "";
         
         if (format === "date" || format === "datetime") {
-        value = formatDate(value, format === "datetime");
+        value = formatDate(value, format === "datetime");   // format as date/datetime based on format field. 
+        }
+
+        if (key === 'title') {
+            value = (value !== "Miss") ? value + "." : value;   // add a dot after title except for "Miss".
         }
         
         field.textContent = value; 
