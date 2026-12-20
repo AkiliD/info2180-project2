@@ -3,7 +3,8 @@ document.addEventListener("DOMContentLoaded", function(){
     // Initialize application display area
     const appView = document.getElementById('app-view');
     
-    // Even listener applier to application dislay area. 
+    // Event listener applied to application dislay area. 
+    // Intended to be used on the dashboard to capture when a client contact is selected.
     appView.addEventListener('click', (event) => {
 
         const link = event.target.closest(".view-contact"); // Callback will only run when event originates from .view-contact class. 
@@ -16,11 +17,11 @@ document.addEventListener("DOMContentLoaded", function(){
         loadContactDetails(appView, contactId);
     });
 
+    // Event Listener used tp detect when a comment is being submitted on a contact. 
     appView.addEventListener("submit", handleNoteSubmit);
 
-
-
-
+    // Event listener to capture when the assign to me button is clicked. 
+    appView.addEventListener("click", handleAssignToMe);
 
 
 });
@@ -214,4 +215,74 @@ async function handleNoteSubmit(event){
         comment.readOnly = false;
     }
 
+}
+
+async function handleAssignToMe(event) {
+
+    // Determine whether the Assign to me button was clicked.
+    const button = event.target.closest("#btn-assign-to-me");
+
+    // Ignore unrelated clicks and duplicate submissions.
+    if (!button || button.disabled) return;
+
+    // Retrieve the contact details section and stored contact ID.
+    const view = button.closest("#contact-details");
+    const contactId = view.dataset.contactId;
+
+    // Create an empty FormData object.
+    const formData = new FormData();
+    formData.set("contact_id", contactId);
+
+    // Temporarily prevent additional assignment requests.
+    button.disabled = true;
+
+    // Track whether the server confirmed the assignment.
+    let confirmed = false;
+
+    try {
+
+        // Send the assignment request to the PHP endpoint.
+        const response = await fetch("./api/assign_contact.php", {
+            method: "POST",
+            body: formData
+        });
+
+        // Convert the server response into a JavaScript object.
+        const result = await response.json();
+
+        // Check for HTTP and application-level errors.
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || "Unable to assign contact.");
+        }
+
+        confirmed = true;
+
+        // Retrieve the latest contact information from the database.
+        const data = await getContactDetails(contactId);
+
+        // Update the displayed assignee's name.
+        view.querySelector("#contact-assigned-to").textContent =
+            data.contact.assignee_name;
+
+        // Update the last modified timestamp.
+        populateFields(view.querySelector("#modified-by"), data.contact);
+
+        // Contact was already assigned to the user. 
+        if (result.contacts_assigned === 0) {
+            alert("This contact is already assigned to you.");
+        }
+
+    } catch (error) {
+
+        // Distinguish between assignment and refresh errors.
+        if (confirmed) {
+            alert("Assignment confirmed. Reopen the contact to refresh the details.");
+        } else {
+            alert(error.message);
+        }
+    } finally {
+
+        // Restore access to the button regardless of the outcome.
+        button.disabled = false;
+    }
 }
