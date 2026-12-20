@@ -104,3 +104,8 @@
     color: #64748b;
     padding: 1.5rem 1rem;
 }
+
+#users-table tbody td:first-child {
+    font-weight: 700;
+    color: #0f172a;
+}
