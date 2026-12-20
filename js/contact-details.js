@@ -23,7 +23,8 @@ document.addEventListener("DOMContentLoaded", function(){
     // Event listener to capture when the assign to me button is clicked. 
     appView.addEventListener("click", handleAssignToMe);
 
-
+    // Event listed to capture when the switch type button is clicked. 
+    appView.addEventListener("click", handleSwitchType);
 });
 
 /*
@@ -49,6 +50,7 @@ async function loadContactDetails(appView, contactId){
 
         populateFields(view, data.contact);
         populateNotes(view, data.notes);
+        updateSwitchButton(view, data.contact.type);
 
     } catch (error) {
         console.error(error) ;
@@ -284,5 +286,82 @@ async function handleAssignToMe(event) {
 
         // Restore access to the button regardless of the outcome.
         button.disabled = false;
+    }
+}
+
+function updateSwitchButton(view, type) {
+
+    // Retrieve the switch type button.
+    const button = view.querySelector("#btn-switch-type");
+
+    // Determine the opposite contact type.
+    const nextType = type === "Support" ? "Sales Lead" : "Support";
+
+    // Update the button's displayed text.
+    button.textContent = "Switch to " + nextType;
+}
+
+async function handleSwitchType(event) {
+
+    // Determine whether the Switch Type button was clicked.
+    const button = event.target.closest("#btn-switch-type");
+
+    // Ignore unrelated clicks and duplicate submissions.
+    if (!button || button.disabled) return;
+
+    // Retrieve the current contact's ID.
+    const view = button.closest("#contact-details");
+    const contactId = view.dataset.contactId;
+
+    // Only the contact ID is required.
+    // SQL determines the new type using the CASE statement.
+    const formData = new FormData();
+    formData.set("contact_id", contactId);
+
+    // Temporarily prevent additional requests.
+    button.disabled = true;
+
+    try {
+
+        // Submit the request to switch the contact's type.
+        const response = await fetch("./api/switch_contact_type.php", {
+            method: "POST",
+            body: formData
+        });
+
+        // Convert the JSON response into a JavaScript object.
+        const result = await response.json();
+
+        // Verify that the request succeeded and a record was updated.
+        if (!response.ok || !result.success || result.contacts_switched !== 1) {
+
+            alert(result.success ? "No contact was updated." : result.message);
+
+            button.disabled = false;
+            return;
+        }
+
+        // Retrieve the updated contact information.
+        const data = await getContactDetails(contactId);
+
+        // Ensure the user hasn't navigated away.
+        if (!view.isConnected) return;
+
+        // Update the button to reflect the new contact type.
+        updateSwitchButton(view, data.contact.type);
+
+        // Refresh the last modified timestamp.
+        populateFields(view.querySelector("#modified-by"), data.contact);
+
+        // Restore access to the button.
+        button.disabled = false;
+
+    } catch (error) {
+
+        // The database may have already switched the contact type.
+        // Prevent another click from accidentally reversing the change.
+        if (view.isConnected) {
+            alert("Reopen the contact to check its type before switching again.");
+        }
     }
 }
