@@ -76,8 +76,9 @@ document.addEventListener("DOMContentLoaded", function () {
     function viewLink(contactId, label) {
         const link = document.createElement("a");
 
-        link.href = "#";
+        link.href = "?id=" + encodeURIComponent(contactId);     // replaced "#"as this was the basis my contact-detail's implementation.
         link.dataset.contactId = contactId;
+        link.className = "view-contact";                        // added class as contact-detail's eventlistener requires it.
         link.textContent = label;
 
         return link;
@@ -85,7 +86,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function formatName(contact) {
         // "Mr." / "Dr." etc. ("Miss" is not abbreviated)
-        const title = contact.title === "Miss" ? contact.title : contact.title + ".";
+        const title = contact.title === "Miss" || contact.title.endsWith(".") // removed the potential for double "."
+            ? contact.title
+            : contact.title + ".";
 
         return title + " " + contact.firstname + " " + contact.lastname;
     }
